@@ -30,45 +30,32 @@ Books and members form a many-to-many relationship, resolved by `borrow_records`
 The schema, sample data, and 8 important SQL queries (JOIN, GROUP BY, HAVING, subquery, transaction) are in [`sql/library_schema.sql`](sql/library_schema.sql).
 
 # Project Structure
+## Project Structure
+
+```
 library-management-system/
-│
 ├── pom.xml
 ├── README.md
-│
 ├── sql/
-│   └── library_schema.sql
-│       ├── MySQL Schema
-│       ├── Sample Data
-│       └── Important Queries
-│
+│   └── library_schema.sql              # MySQL schema, sample data, important queries
 └── src/
     ├── main/
-    │   ├── java/com/chaitanya/library/    ← BACKEND
-    │   │   ├── controller/
-    │   │   │   └── REST Endpoints
-    │   │   ├── service/
-    │   │   │   └── Business Logic & Transactions
-    │   │   ├── repository/
-    │   │   │   └── Database Access (Spring Data JPA)
-    │   │   ├── entity/
-    │   │   │   └── Database Tables as Java Classes
-    │   │   ├── dto/
-    │   │   │   └── Request / Response Objects & Validation
-    │   │   └── exception/
-    │   │       └── Custom Exceptions & Global Handler
-    │   │
+    │   ├── java/com/chaitanya/library/ # BACKEND
+    │   │   ├── controller/             # REST endpoints
+    │   │   ├── service/                # Business logic & transactions
+    │   │   ├── repository/             # Database access (Spring Data JPA)
+    │   │   ├── entity/                 # Database tables as Java classes
+    │   │   ├── dto/                    # Request/response objects & validation
+    │   │   └── exception/              # Custom exceptions & global handler
     │   └── resources/
     │       ├── application.properties
     │       ├── application-mysql.properties
-    │       └── static/                   
-    │           ├── index.html             
-    │           ├── css/
-    │           │   └── style.css          
-    │           └── js/
-    │               └── script.js          
-    │
-    └── test/
-        └── JUnit & Mockito Tests
+    │       └── static/                 # FRONTEND
+    │           ├── index.html
+    │           ├── css/style.css
+    │           └── js/script.js
+    └── test/                           # JUnit & Mockito tests
+```
 # How to Run
 **Option 1: H2 in-memory database (no setup needed)**
 ```
