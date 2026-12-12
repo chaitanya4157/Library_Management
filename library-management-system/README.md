@@ -30,63 +30,33 @@ Books and members form a many-to-many relationship, resolved by `borrow_records`
 The schema, sample data, and 8 important SQL queries (JOIN, GROUP BY, HAVING, subquery, transaction) are in [`sql/library_schema.sql`](sql/library_schema.sql).
 
 # Project Structure
-library-management-system/
-│
+user-management/
 ├── pom.xml
-│
+├── mvnw
+├── mvnw.cmd
+├── .env.example
+├── .gitignore
 ├── README.md
-│
-├── sql/
-│   └── library_schema.sql
-│       ├── MySQL Schema
-│       ├── Sample Data
-│       └── Important Queries
-│
 └── src/
-    │
     ├── main/
-    │   │
-    │   ├── java/com/chaitanya/library/    ← BACKEND
-    │   │   │
+    │   ├── java/com/chaitanya/usermanagement/
+    │   │   ├── UserManagementApplication.java
     │   │   ├── controller/
-    │   │   │   └── REST Endpoints
-    │   │   │
     │   │   ├── service/
-    │   │   │   └── Business Logic & Transactions
-    │   │   │
     │   │   ├── repository/
-    │   │   │   └── Database Access (Spring Data JPA)
-    │   │   │
     │   │   ├── entity/
-    │   │   │   └── Database Tables as Java Classes
-    │   │   │
     │   │   ├── dto/
-    │   │   │   └── Request / Response Objects & Validation
-    │   │   │
     │   │   └── exception/
-    │   │       └── Custom Exceptions & Global Handler
-    │   │
     │   └── resources/
-    │       │
     │       ├── application.properties
-    │       │
-    │       ├── application-mysql.properties
-    │       │
-    │       └── static/                   ← FRONTEND
-    │           │
+    │       └── static/
     │           ├── index.html
-    │           │   └── Page Structure
-    │           │
-    │           ├── css/
-    │           │   └── style.css
-    │           │       └── Styling
-    │           │
-    │           └── js/
-    │               └── script.js
-    │                   └── Logic & REST API Calls (fetch)
-    │
+    │           ├── style.css
+    │           └── app.js
     └── test/
-        └── JUnit & Mockito Tests
+        └── java/com/chaitanya/usermanagement/
+            ├── service/
+            └── controller/
 # How to Run
 **Option 1: H2 in-memory database (no setup needed)**
 ```
