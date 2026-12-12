@@ -30,33 +30,45 @@ Books and members form a many-to-many relationship, resolved by `borrow_records`
 The schema, sample data, and 8 important SQL queries (JOIN, GROUP BY, HAVING, subquery, transaction) are in [`sql/library_schema.sql`](sql/library_schema.sql).
 
 # Project Structure
-user-management/
+library-management-system/
+│
 ├── pom.xml
-├── mvnw
-├── mvnw.cmd
-├── .env.example
-├── .gitignore
 ├── README.md
+│
+├── sql/
+│   └── library_schema.sql
+│       ├── MySQL Schema
+│       ├── Sample Data
+│       └── Important Queries
+│
 └── src/
     ├── main/
-    │   ├── java/com/chaitanya/usermanagement/
-    │   │   ├── UserManagementApplication.java
+    │   ├── java/com/chaitanya/library/    ← BACKEND
     │   │   ├── controller/
+    │   │   │   └── REST Endpoints
     │   │   ├── service/
+    │   │   │   └── Business Logic & Transactions
     │   │   ├── repository/
+    │   │   │   └── Database Access (Spring Data JPA)
     │   │   ├── entity/
+    │   │   │   └── Database Tables as Java Classes
     │   │   ├── dto/
+    │   │   │   └── Request / Response Objects & Validation
     │   │   └── exception/
+    │   │       └── Custom Exceptions & Global Handler
+    │   │
     │   └── resources/
     │       ├── application.properties
-    │       └── static/
-    │           ├── index.html
-    │           ├── style.css
-    │           └── app.js
+    │       ├── application-mysql.properties
+    │       └── static/                   
+    │           ├── index.html             
+    │           ├── css/
+    │           │   └── style.css          
+    │           └── js/
+    │               └── script.js          
+    │
     └── test/
-        └── java/com/chaitanya/usermanagement/
-            ├── service/
-            └── controller/
+        └── JUnit & Mockito Tests
 # How to Run
 **Option 1: H2 in-memory database (no setup needed)**
 ```
