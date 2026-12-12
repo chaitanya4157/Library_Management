@@ -2,11 +2,8 @@
 
 A full-stack web application: a REST API built with **Java 17, Spring Boot 3, Spring Data JPA, and MySQL/H2** to manage books, members, and borrowing.
 
-**Author:** Chaitanya
 
-The frontend (separate `index.html`, `css/style.css` and `js/script.js`) lives in `src/main/resources/static/` and is served by Spring Boot itself, so there is nothing extra to install or run.
-
-## Features
+# Features
 - Add, update, search (with pagination and sorting), and delete books
 - Register and manage library members
 - Borrow and return books with automatic stock updates
@@ -18,13 +15,13 @@ The frontend (separate `index.html`, `css/style.css` and `js/script.js`) lives i
 - Swagger UI for API documentation
 - Web dashboard: books (search, paging, add/edit/delete), members, borrow/return with fine display, history and overdue views
 
-## Tech Stack
+# Tech Stack
 Java 17+ | Spring Boot 3.2 | Spring Data JPA (Hibernate) | MySQL (H2 for quick start) | Maven | JUnit 5 | Mockito | springdoc-openapi | HTML, CSS, JavaScript
 
-## Database Design
-```
+# Database Design
+
 books (1) ----< borrow_records >---- (1) members
-```
+
 - `books`: id, title, author, isbn (unique), total_copies, available_copies
 - `members`: id, name, email (unique), phone, joined_date
 - `borrow_records`: id, book_id (FK), member_id (FK), borrow_date, due_date, return_date, fine, status
@@ -32,8 +29,8 @@ books (1) ----< borrow_records >---- (1) members
 Books and members form a many-to-many relationship, resolved by `borrow_records`.
 The schema, sample data, and 8 important SQL queries (JOIN, GROUP BY, HAVING, subquery, transaction) are in [`sql/library_schema.sql`](sql/library_schema.sql).
 
-## Project Structure
-```
+# Project Structure
+
 library-management-system/
 ├── pom.xml
 ├── README.md
@@ -56,10 +53,10 @@ library-management-system/
     │           ├── css/style.css   styling
     │           └── js/script.js    logic, calls the REST API with fetch()
     └── test/                    JUnit and Mockito tests
-```
+
 Spring Boot automatically serves everything inside `static/`, so the frontend and backend run together on one port.
 
-## How to Run
+# How to Run
 **Option 1: H2 in-memory database (no setup needed)**
 ```
 mvn spring-boot:run
@@ -101,7 +98,7 @@ Swagger UI: http://localhost:8080/swagger-ui.html
 | GET | /api/borrowings/active | Books currently borrowed |
 | GET | /api/borrowings/overdue | All overdue books |
 
-## Sample Requests
+# Sample Requests
 Add a book:
 ```json
 POST /api/books
@@ -118,14 +115,14 @@ POST /api/borrowings
 { "bookId": 1, "memberId": 1 }
 ```
 
-## Error Response Example
+# Error Response Example
 ```json
 { "timestamp": "2026-12-12T18:30:00", "status": 400, "error": "Bad Request",
   "message": "Borrow limit reached: a member can hold at most 3 books" }
 ```
 
-## Key Concepts Demonstrated
-- **OOP**: encapsulation, layered architecture, custom exception hierarchy, constructor-based dependency injection
-- **DBMS/SQL**: normalization, primary/foreign keys, unique constraints, indexes, joins, aggregation
-- **Transactions (ACID)**: `@Transactional` on borrow/return so stock and records update together or not at all
-- **Testing**: Mockito-based unit tests for happy paths and failure cases
+# Key Concepts Demonstrated
+-> OOP: encapsulation, layered architecture, custom exception hierarchy, constructor-based dependency injection
+-> DBMS/SQL: normalization, primary/foreign keys, unique constraints, indexes, joins, aggregation
+-> Transactions (ACID): `@Transactional` on borrow/return so stock and records update together or not at all
+-> Testing: Mockito-based unit tests for happy paths and failure cases
