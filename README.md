@@ -29,8 +29,6 @@ Books and members form a many-to-many relationship, resolved by `borrow_records`
 The schema, sample data, and 8 important SQL queries (JOIN, GROUP BY, HAVING, subquery, transaction) are in [`sql/library_schema.sql`](sql/library_schema.sql).
 
 ## Project Structure
-```
-## Project Structure
 
 ```
 library-management-system/
@@ -56,6 +54,7 @@ library-management-system/
     │           └── js/script.js
     └── test/                           # JUnit & Mockito tests
 ```
+
 ## How to Run
 **Option 1: H2 in-memory database (no setup needed)**
 ```
