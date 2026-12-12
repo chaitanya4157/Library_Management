@@ -87,7 +87,6 @@ library-management-system/
     │
     └── test/
         └── JUnit & Mockito Tests
-
 # How to Run
 **Option 1: H2 in-memory database (no setup needed)**
 ```
