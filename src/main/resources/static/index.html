@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Library Management System | Chaitanya</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>Library Management System <small>by Chaitanya</small></h1>
+  <nav id="nav">
+    <button data-page="dashboard" class="active">Dashboard</button>
+    <button data-page="books">Books</button>
+    <button data-page="members">Members</button>
+    <button data-page="borrow">Borrow / Return</button>
+    <button data-page="history">History</button>
+  </nav>
+</header>
+
+<main>
+  <!-- DASHBOARD -->
+  <section class="page active" id="page-dashboard">
+    <h2>Dashboard</h2><p class="sub">A quick summary of your library.</p>
+    <div class="stats">
+      <div class="stat"><span>Book titles</span><b id="sBooks">-</b></div>
+      <div class="stat"><span>Members</span><b id="sMembers">-</b></div>
+      <div class="stat"><span>Currently borrowed</span><b id="sActive">-</b></div>
+      <div class="stat warn"><span>Overdue</span><b id="sOverdue">-</b></div>
+    </div>
+    <div class="card"><h3>Recent activity</h3>
+      <div class="tablebox"><table><thead><tr><th>Book</th><th>Member</th><th>Borrowed</th><th>Status</th></tr></thead><tbody id="recentBody"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- BOOKS -->
+  <section class="page" id="page-books">
+    <h2>Books</h2><p class="sub">Add, search, edit and remove books.</p>
+    <div class="bar">
+      <input type="search" id="bookSearch" placeholder="Search by title or author...">
+      <button class="btn" id="addBookBtn">+ Add book</button>
+    </div>
+    <div class="card"><div class="tablebox"><table>
+      <thead><tr><th>Title</th><th>Author</th><th>ISBN</th><th>Available</th><th>Total</th><th>Actions</th></tr></thead>
+      <tbody id="booksBody"></tbody></table></div>
+      <div class="pager"><button class="btn light" id="prevPage">Previous</button><span id="pageInfo"></span><button class="btn light" id="nextPage">Next</button></div>
+    </div>
+  </section>
+
+  <!-- MEMBERS -->
+  <section class="page" id="page-members">
+    <h2>Members</h2><p class="sub">Register and manage library members.</p>
+    <div class="bar"><input type="search" id="memberSearch" placeholder="Search by name or email..."><button class="btn" id="addMemberBtn">+ Register member</button></div>
+    <div class="card"><div class="tablebox"><table>
+      <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Actions</th></tr></thead>
+      <tbody id="membersBody"></tbody></table></div></div>
+  </section>
+
+  <!-- BORROW / RETURN -->
+  <section class="page" id="page-borrow">
+    <h2>Borrow / Return</h2><p class="sub">Loan period 14 days, maximum 3 books per member, fine 5 per late day.</p>
+    <div class="card" style="max-width:520px"><h3>Borrow a book</h3>
+      <form id="borrowForm">
+        <label>Member<select id="borrowMember" required></select></label>
+        <label>Book<select id="borrowBook" required></select></label>
+        <button class="btn" type="submit">Borrow</button>
+      </form>
+    </div>
+    <div class="card"><h3>Currently borrowed books</h3>
+      <div class="tablebox"><table><thead><tr><th>Record</th><th>Book</th><th>Member</th><th>Borrowed</th><th>Due</th><th>Status</th><th></th></tr></thead>
+      <tbody id="activeBody"></tbody></table></div></div>
+  </section>
+
+  <!-- HISTORY -->
+  <section class="page" id="page-history">
+    <h2>History</h2><p class="sub">All records, overdue books, or one member's history.</p>
+    <div class="bar">
+      <select id="historyMode"><option value="all">All records</option><option value="overdue">Overdue only</option><option value="member">By member</option></select>
+      <select id="historyMember" hidden></select>
+    </div>
+    <div class="card"><div class="tablebox"><table>
+      <thead><tr><th>Record</th><th>Book</th><th>Member</th><th>Borrowed</th><th>Due</th><th>Returned</th><th>Fine</th><th>Status</th></tr></thead>
+      <tbody id="historyBody"></tbody></table></div></div>
+  </section>
+</main>
+<footer>Library Management System &bull; Spring Boot + MySQL/H2 &bull; Built by Chaitanya</footer>
+
+<!-- BOOK DIALOG -->
+<dialog id="bookDialog"><form id="bookForm"><h3 id="bookDialogTitle">Add book</h3>
+  <input type="hidden" id="bookId">
+  <label>Title<input id="bookTitle" required></label>
+  <label>Author<input id="bookAuthor" required></label>
+  <label>ISBN<input id="bookIsbn" required></label>
+  <label>Total copies<input id="bookCopies" type="number" min="1" value="1" required></label>
+  <div class="actions"><button type="button" class="btn light" data-close="bookDialog">Cancel</button><button class="btn" type="submit">Save</button></div>
+</form></dialog>
+
+<!-- MEMBER DIALOG -->
+<dialog id="memberDialog"><form id="memberForm"><h3>Register member</h3>
+  <label>Full name<input id="memberName" required></label>
+  <label>Email<input id="memberEmail" type="email" required></label>
+  <label>Phone (10 digits, optional)<input id="memberPhone" pattern="[0-9]{10}" maxlength="10"></label>
+  <div class="actions"><button type="button" class="btn light" data-close="memberDialog">Cancel</button><button class="btn" type="submit">Save</button></div>
+</form></dialog>
+
+<div id="toasts"></div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
